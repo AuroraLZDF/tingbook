@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=book-reader-app
+Exec=book-reader-app
+Icon=book-reader-app
+Categories=Development;
+Terminal=false
+Keywords=wails
+Version=1.0
+StartupNotify=false

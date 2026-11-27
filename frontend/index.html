@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+    <link rel="stylesheet" href="/style.css"/>
+    <title>离线听书 · TingBook</title>
+</head>
+<body>
+
+<!-- ========== 书架视图 ========== -->
+<div id="view-library" class="view">
+    <header class="lib-header">
+        <div class="lib-brand">
+            <h1 class="lib-title">离线听书</h1>
+            <p class="lib-sub">本地离线 TTS · 逐句朗读</p>
+        </div>
+        <div class="lib-dir">
+            <input id="books-dir" class="dir-input" type="text" placeholder="书籍目录" spellcheck="false"/>
+            <button id="btn-rescan" class="btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+                扫描
+            </button>
+        </div>
+    </header>
+    <div class="lib-stats"><span id="lib-count"></span></div>
+    <main id="book-grid" class="book-grid"></main>
+    <div id="lib-empty" class="lib-empty hidden">
+        <div class="empty-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </div>
+        <p class="empty-text">目录里没有找到 TXT / EPUB 文件</p>
+        <p class="empty-hint">把书籍放到上面的目录，或修改目录后点「扫描」</p>
+    </div>
+</div>
+
+<!-- ========== 阅读视图 ========== -->
+<div id="view-reader" class="view hidden">
+    <header class="rd-header">
+        <button id="btn-back" class="icon-btn" title="返回书架">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        </button>
+        <div class="rd-title" id="rd-title">未选择书籍</div>
+        <button id="btn-toc" class="icon-btn" title="章节目录">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        </button>
+    </header>
+
+    <div class="rd-body">
+        <!-- 章节侧栏 -->
+        <aside id="toc-panel" class="toc-panel hidden">
+            <div class="toc-head">章节目录 <span id="toc-count"></span></div>
+            <div id="toc-list" class="toc-list"></div>
+        </aside>
+
+        <!-- 正文 -->
+        <main class="rd-content" id="rd-content">
+            <div class="rd-inner">
+                <h2 id="chapter-title" class="chapter-title"></h2>
+                <div id="sentences" class="sentences"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 播放器 -->
+    <footer class="player">
+        <div class="player-progress">
+            <span id="pos-label">-</span>
+            <div class="player-progress-bar"><div id="pos-fill" class="player-progress-fill"></div></div>
+            <span id="total-label">-</span>
+        </div>
+        <div class="player-main">
+            <div class="player-controls">
+                <button id="btn-prev-ch" class="icon-btn" title="上一章">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14l-10-7z"/></svg>
+                </button>
+                <button id="btn-prev" class="icon-btn" title="上一句">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 19l-9-7 9-7zM22 19l-9-7 9-7z"/></svg>
+                </button>
+                <button id="btn-play" class="play-btn" title="播放 / 暂停"></button>
+                <button id="btn-next" class="icon-btn" title="下一句">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 5l9 7-9 7zM2 5l9 7-9 7z"/></svg>
+                </button>
+                <button id="btn-next-ch" class="icon-btn" title="下一章">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l10-7z"/></svg>
+                </button>
+            </div>
+            <div class="player-settings">
+                <div id="dd-sleep" class="dropdown" title="睡眠定时"></div>
+                <div id="dd-speed" class="dropdown" title="语速"></div>
+                <div id="dd-voice" class="dropdown" title="音色"></div>
+                <span id="tts-status" class="tts-status"></span>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<!-- 全局提示 -->
+<div id="toast" class="toast"></div>
+<div id="loading" class="loading hidden"><div class="loading-spinner"></div><span id="loading-text">加载中…</span></div>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

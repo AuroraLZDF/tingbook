@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Name=My Product
+Comment=A book-reader-app application
+# The Exec line includes %u to pass the URL to the application
+Exec=/usr/local/bin/book-reader-app %u
+Terminal=false
+Type=Application
+Icon=book-reader-app
+Categories=Utility;
+StartupWMClass=book-reader-app
+
+ 

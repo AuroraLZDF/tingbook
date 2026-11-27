@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=tingbook
+Exec=tingbook
+Icon=tingbook
+Categories=Development;
+Terminal=false
+Keywords=wails
+Version=1.0
+StartupNotify=false
