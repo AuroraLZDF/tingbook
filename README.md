@@ -2,6 +2,12 @@
 
 基于 Wails v3 + GTK3 的桌面听书应用，京东阅读风格 UI。完全离线运行：TXT / EPUB 本地解析 + sherpa-onnx 神经 TTS 语音合成，无需任何网络服务。
 
+## 界面预览
+
+![书架首页](asset/home-page.png)
+
+![正文阅读与播放器](asset/book-adapter.png)
+
 ## 功能
 
 - **书架**：扫描指定目录（递归）下的 TXT / EPUB 文件，自动识别章节与文件大小
